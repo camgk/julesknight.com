@@ -1,0 +1,52 @@
+---
+import { siteConfig } from "../site.config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = siteConfig.seo.defaultTitle,
+  description = siteConfig.seo.defaultDescription,
+  image = "/images/hero.png",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site || siteConfig.siteUrl).toString();
+const imageUrl = new URL(image, Astro.site || siteConfig.siteUrl).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.businessName,
+  description,
+  url: canonical,
+  email: siteConfig.email,
+  areaServed: "United Kingdom",
+  serviceType: [
+    "Young onset dementia support",
+    "Dementia family support",
+    "Dementia workplace support",
+    "Dementia training for professionals",
+  ],
+  image: imageUrl,
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={siteConfig.seo.keywords.join(", ")} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />

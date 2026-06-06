@@ -1,0 +1,218 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import FAQ from "../components/FAQ.astro";
+import Icon from "../components/Icon.astro";
+import Section from "../components/Section.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import { siteConfig } from "../site.config";
+import { frontmatter as site } from "../content/site.mdx";
+import { frontmatter as serviceContent } from "../content/services.mdx";
+import { frontmatter as faqContent } from "../content/faq.mdx";
+import { frontmatter as testimonialContent } from "../content/testimonials.mdx";
+
+type ServiceIcon = "family" | "briefcase" | "graduation";
+type Service = { title: string; icon: ServiceIcon; items: string[] };
+type ApproachStep = { title: string; text: string };
+type FaqItem = { question: string; answer: string };
+type Testimonial = { quote: string; author: string };
+type SiteContent = {
+  hero: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  trustStrip: string[];
+  problem: {
+    title: string;
+    paragraphs: string[];
+    note: string;
+  };
+  about: {
+    title: string;
+    subtitle: string;
+    paragraphs: string[];
+    credentials: string[];
+  };
+  approach: ApproachStep[];
+  whoIHelp: string[];
+  finalCta: {
+    title: string;
+    text: string;
+  };
+};
+
+const siteData = site as SiteContent;
+const services = serviceContent.services as Service[];
+const faqs = faqContent.faqs as FaqItem[];
+const testimonials = testimonialContent.testimonials as Testimonial[];
+const serviceTones = ["green", "blue", "navy"] as const;
+const trustIcons = ["person", "family", "calendar", "briefcase", "graduation"] as const;
+const audienceIcons = ["person", "family", "family", "briefcase", "shield", "heart"] as const;
+---
+
+<BaseLayout>
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-copy" data-animate>
+      <p class="eyebrow">{siteData.hero.eyebrow}</p>
+      <h1 id="hero-title">{siteData.hero.title}</h1>
+      <p class="hero-intro">{siteData.hero.intro}</p>
+      <div class="button-row">
+        <Button href={siteConfig.bookingLink}>{siteData.hero.primaryCta}</Button>
+        <Button href="#services" variant="secondary">{siteData.hero.secondaryCta}</Button>
+      </div>
+    </div>
+    <div class="hero-media" data-animate>
+      <img
+        src="/images/hero.png"
+        alt="A couple standing together by a quiet coastline, looking ahead with calm optimism"
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <aside class="trust-strip" aria-label="Key areas of support">
+    {siteData.trustStrip.map((item, index) => (
+      <div class="trust-item">
+        <Icon name={trustIcons[index]} size={28} />
+        <span>{item}</span>
+      </div>
+    ))}
+  </aside>
+
+  <Section className="problem-section">
+    <div class="plant-line" aria-hidden="true">
+      <Icon name="leaf" size={110} />
+    </div>
+    <div class="problem-copy">
+      <h2>{siteData.problem.title}</h2>
+      {siteData.problem.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="support-note">
+      <span><Icon name="leaf" size={34} /></span>
+      <p>{siteData.problem.note}</p>
+    </div>
+  </Section>
+
+  <Section id="services" className="services-section" labelledBy="services-title">
+    <div class="section-heading">
+      <h2 id="services-title">How I can help</h2>
+    </div>
+    <div class="services-grid">
+      {services.map((service, index) => (
+        <ServiceCard
+          title={service.title}
+          icon={service.icon}
+          items={service.items}
+          tone={serviceTones[index]}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <Section id="about" className="about-section" labelledBy="about-title">
+    <div class="about-media">
+      <img
+        src="/images/about.png"
+        alt="A young onset dementia specialist seated in a calm consultation room"
+        width="1536"
+        height="1024"
+        loading="lazy"
+      />
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow">Specialist guidance</p>
+      <h2 id="about-title">{siteData.about.title}</h2>
+      <p class="subtitle">{siteData.about.subtitle}</p>
+      <div class="about-mobile-media">
+        <img
+          src="/images/about.png"
+          alt="A young onset dementia specialist seated in a calm consultation room"
+          width="1536"
+          height="1024"
+          loading="lazy"
+        />
+      </div>
+      {siteData.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <ul class="credentials" aria-label="Credentials and assurances">
+        {siteData.about.credentials.map((credential) => (
+          <li>
+            <Icon name="shield" size={26} />
+            <span>{credential}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="approach" className="approach-section" labelledBy="approach-title">
+    <div class="approach-intro">
+      <h2 id="approach-title">My approach</h2>
+      <p>Clear guidance. No judgement. Practical next steps.</p>
+      <Button href="#about" variant="secondary">Learn more about me</Button>
+    </div>
+    <ol class="approach-steps">
+      {siteData.approach.map((step, index) => (
+        <li>
+          <span>{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section className="audience-section" labelledBy="audience-title">
+    <div class="section-heading">
+      <h2 id="audience-title">Who I help</h2>
+    </div>
+    <div class="audience-grid">
+      {siteData.whoIHelp.map((item, index) => (
+        <div class="audience-item">
+          <Icon name={audienceIcons[index]} size={40} />
+          <span>{item}</span>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section className="testimonials-section" labelledBy="testimonials-title">
+    <h2 id="testimonials-title" class="sr-only">Testimonials</h2>
+    <div class="testimonial-grid">
+      {testimonials.map((testimonial) => (
+        <TestimonialCard quote={testimonial.quote} author={testimonial.author} />
+      ))}
+    </div>
+  </Section>
+
+  <Section id="faq" className="faq-section" labelledBy="faq-title">
+    <div class="section-heading">
+      <h2 id="faq-title">Frequently asked questions</h2>
+    </div>
+    <FAQ items={faqs} />
+  </Section>
+
+  <Section id="consultation" className="final-cta" labelledBy="consultation-title">
+    <div class="cta-image" aria-hidden="true"></div>
+    <div class="cta-copy">
+      <h2 id="consultation-title">{siteData.finalCta.title}</h2>
+      <p>{siteData.finalCta.text}</p>
+      <div class="button-row">
+        <Button href={siteConfig.bookingLink}>{siteData.hero.primaryCta}</Button>
+        <a class="email-cta" href={`mailto:${siteConfig.email}`}>
+          <Icon name="calendar" size={30} />
+          <span>Or email me at<br /><strong>{siteConfig.email}</strong></span>
+        </a>
+      </div>
+    </div>
+    <div class="cta-note">
+      <Icon name="leaf" size={86} />
+      <p>You are not alone. Support makes a difference.</p>
+    </div>
+  </Section>
+</BaseLayout>

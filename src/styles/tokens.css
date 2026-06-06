@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --color-ivory: #faf7ef;
+  --color-cream: #f3eee4;
+  --color-paper: #fffdf8;
+  --color-sage: #596f3d;
+  --color-sage-2: #7d8d55;
+  --color-blue: #4288a6;
+  --color-navy: #21314a;
+  --color-ink: #172820;
+  --color-muted: #53605a;
+  --color-line: #d9d2c4;
+  --color-shadow: 22 28 22;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --container: 1180px;
+  --space-section: clamp(3.4rem, 7vw, 6rem);
+  --radius-card: 10px;
+  --radius-small: 7px;
+  --shadow-soft: 0 18px 50px rgb(var(--color-shadow) / 0.08);
+}

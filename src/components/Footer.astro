@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { siteConfig } from "../site.config";
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="#home" aria-label={`${siteConfig.businessName} home`}>
+      <span class="brand-mark brand-mark--small"><Icon name="leaf" size={24} /></span>
+      <span>{siteConfig.businessName}</span>
+    </a>
+    <nav aria-label="Footer navigation" class="footer-links">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms & Conditions</a>
+      <a href="https://example.com">Website by Your Brand</a>
+    </nav>
+    <div class="social-links" aria-label="Social links">
+      <a href={siteConfig.socialLinks.linkedin} aria-label="LinkedIn">
+        <Icon name="linkedin" size={19} />
+      </a>
+      <a href={siteConfig.socialLinks.email} aria-label="Email">
+        <Icon name="mail" size={19} />
+      </a>
+    </div>
+  </div>
+</footer>
